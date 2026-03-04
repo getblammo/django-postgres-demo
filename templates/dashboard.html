@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="card">
+  <h2>Welcome, {{ user.username }}!</h2>
+  <p>Email: {{ user.email }}</p>
+</div>
+<h2>All Users</h2>
+{% for u in users %}
+  <div class="user-row">{{ u.username }} ({{ u.email }})</div>
+{% endfor %}
+{% endblock %}

@@ -1,10 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Django Postgres Demo</title>
-</head>
-<body>
-    <h1>Hello from Django</h1>
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+<h1>Django + PostgreSQL Demo</h1>
+<p>A simple app with user authentication.</p>
+{% if user.is_authenticated %}
+  <p>Welcome back, {{ user.username }}! <a href="{% url 'dashboard' %}">Go to dashboard</a></p>
+{% else %}
+  <p><a href="{% url 'signup' %}">Create an account</a> or <a href="{% url 'login' %}">log in</a> to continue.</p>
+{% endif %}
+{% endblock %}
