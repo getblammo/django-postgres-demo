@@ -9,7 +9,7 @@ def home(request):
 
 def signup_view(request):
     if request.method == "POST":
-        username = request.POST["username"]
+        username = request.POST["username"].replace(" ", "_")
         email = request.POST["email"]
         password = request.POST["password"]
 
